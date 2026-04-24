@@ -1,0 +1,168 @@
+/* ============================================================
+   TAILWIND CSS DIRECTIVES
+   These three lines bootstrap Tailwind's full CSS output.
+   They must appear at the top of the file.
+   ============================================================ */
+
+/* Injects Tailwind's base/reset styles (Preflight) —
+   normalizes browser defaults (margins, fonts, box-sizing, etc.) */
+@tailwind base;
+
+/* Injects Tailwind's reusable component classes */
+@tailwind components;
+
+/* Injects Tailwind's utility classes (e.g. flex, text-red-500, px-4) */
+@tailwind utilities;
+
+/* Imports the full Tailwind CSS engine — required for Tailwind v4
+   which uses a CSS-first configuration approach instead of tailwind.config.js */
+@import 'tailwindcss';
+
+
+/* ============================================================
+   SOURCE SCANNING — tells Tailwind WHERE to look for class names
+   so it only includes the CSS classes actually used (tree-shaking)
+   ============================================================ */
+
+/* Scan Laravel's built-in pagination Blade templates for Tailwind classes */
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/* Scan compiled/cached Blade view files in the framework storage folder */
+@source '../../storage/framework/views/*.php';
+
+/* Scan ALL Blade template files in the resources folder and subfolders */
+@source '../**/*.blade.php';
+
+/* Scan ALL JavaScript files in the resources folder and subfolders */
+@source '../**/*.js';
+
+
+/* ============================================================
+   THEME CUSTOMIZATION — extends Tailwind's default design tokens
+   @theme replaces the theme section of tailwind.config.js in v4
+   ============================================================ */
+
+@theme {
+    /* Overrides Tailwind's default sans-serif font stack.
+       'Instrument Sans' is the primary font (loaded separately),
+       followed by system UI fallbacks for all major platforms:
+       - ui-sans-serif : native UI font
+       - system-ui     : OS system font
+       - sans-serif    : generic fallback
+       - Apple/Segoe/Noto Color Emoji : cross-platform emoji support */
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+
+/* ============================================================
+   GLOBAL BASE STYLES — applied to HTML elements site-wide
+   @apply inlines Tailwind utility classes as reusable CSS
+   ============================================================ */
+
+/* Page body — light gray background with dark gray text
+   Uses Calibri as the project-specific font override */
+body {
+  @apply bg-gray-100 text-gray-700;
+  font-family: "Calibri";       /* Overrides the --font-sans token above */
+}
+
+/* Primary heading — large, bold, red accent color */
+h1 {
+  @apply text-2xl font-bold text-red-500;
+}
+
+/* Secondary heading — slightly smaller, bold, vertical spacing */
+h2 {
+  @apply text-xl font-bold my-4;  /* my-4 = margin-top + margin-bottom of 1rem */
+}
+
+/* Tertiary heading — smaller than h2, bold, vertical spacing */
+h3 {
+  @apply text-lg font-bold my-4;
+}
+
+/* Unordered lists — large vertical margin to breathe between sections */
+ul {
+  @apply my-10;   /* 2.5rem top and bottom margin */
+}
+
+/* Paragraphs — small vertical margin for readable text spacing */
+p {
+  @apply my-2;    /* 0.5rem top and bottom margin */
+}
+
+
+/* ============================================================
+   HEADER COMPONENT — site-wide top navigation bar
+   Uses CSS nesting (Tailwind v4 / modern CSS feature)
+   ============================================================ */
+
+header {
+  @apply bg-white;      /* White background to separate from the gray page body */
+
+  /* Navigation bar inside the header:
+     - flex         : horizontal row layout
+     - items-center : vertically centers all nav items
+     - gap-5        : 1.25rem space between nav items
+     - max-w-screen-lg : constrains width to 1024px max
+     - px-12 py-4   : horizontal padding 3rem, vertical padding 1rem
+     - mx-auto      : centers the nav horizontally on wide screens */
+  nav {
+    @apply flex items-center gap-5 max-w-screen-lg px-12 py-4 mx-auto;
+  }
+
+  /* h1 inside the header gets mr-auto to push all other nav items to the right,
+     creating a logo-left / links-right layout */
+  h1 {
+    @apply mr-auto;
+  }
+}
+
+
+/* ============================================================
+   FORM ELEMENTS — constrained width and styled inputs
+   ============================================================ */
+
+/* Limits form width to a readable single-column layout (640px max) */
+form {
+  @apply max-w-screen-sm;
+}
+
+/* All text inputs, dropdowns, and textareas share the same styling:
+   - block w-full  : full-width block-level element
+   - mt-2 mb-4     : small top margin, larger bottom margin for spacing between fields
+   - p-2           : 0.5rem inner padding for comfortable text entry
+   - bg-white      : white background to stand out from the gray page */
+input, select, textarea {
+  @apply block w-full mt-2 mb-4 p-2;
+  @apply bg-white;
+}
+
+
+/* ============================================================
+   CUSTOM REUSABLE CLASSES — project-specific utility classes
+   ============================================================ */
+
+/* Page content wrapper — centered, max 1024px wide, with padding */
+.container {
+  @apply max-w-screen-lg mx-auto px-12 py-8;
+}
+
+/* Employee/item card — white background, rounded corners, subtle border,
+   horizontal padding/margin, flexbox for space-between layout with centered items */
+.card {
+  @apply bg-white rounded border border-gray-200 px-3 py-3 my-2 flex justify-between items-center;
+}
+
+/* Highlighted card variant — adds a thick red left border accent
+   Used to visually distinguish selected or important cards */
+.highlight {
+  @apply border-l-4 border-l-red-500;
+}
+
+/* Reusable button style — rounded corners, gray background,
+   turns red with white text on hover for clear interactive feedback */
+.btn {
+  @apply rounded px-3 py-2 bg-gray-200 hover:bg-red-500 hover:text-white;
+}
